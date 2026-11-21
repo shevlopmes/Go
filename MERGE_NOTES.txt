@@ -1,0 +1,8 @@
+Version 2 merged with saved work from the original Reinforcement Learning course.
+Original folder is untouched. The IDE configuration references the original registered .venv interpreter.
+Your two saved Go notebook outputs and generated rollout_data.npz are preserved. The notebook code had no edits relative to version 1.
+The new Crafter exercise and author changes are included. The empty Go test was restored from the supplied version 2 archive.
+Old task statuses are preserved exactly. They were Unchecked; no completion marks have been invented.
+Notebooks and training were not executed. Open this folder through PyCharm File > Open.
+Backup: C:\Users\Maxim\PycharmProjects\Reinforcement Learning backups\20261116-225140
+Detailed report: C:\Users\Maxim\PycharmProjects\rl_merge_work\merge-report.json
