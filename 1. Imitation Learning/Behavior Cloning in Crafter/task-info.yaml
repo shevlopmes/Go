@@ -20,12 +20,11 @@ files:
     visible: true
     is_binary: true
     learner_created: false
-  - name: expert_moves.npz
-    visible: true
-    is_binary: true
+  - name: tests/__init__.py
+    visible: false
     learner_created: false
-status: Failed
+status: Solved
 feedback:
-  message: Error
-  time: "Tue, 17 Nov 2026 19:54:26 UTC"
+  message: Congratulations!
+  time: "Wed, 02 Dec 2026 12:32:33 UTC"
 record: -1

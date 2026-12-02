@@ -5,6 +5,23 @@ import source
 from ... import rl
 from ...simulators import go_env
 
+
+def encode_observations(boards):
+    """Pack board labels, signed komi and capture difference into three planes.
+
+    Komi is divided by ``NUM_POINTS + KOMI`` and captures by ``NUM_POINTS``.
+    Plain boards, such as the imitation data, have zero-valued extra planes.
+    """
+    board_values = torch.as_tensor(np.stack([np.asarray(board) for board in boards])).float()
+    features = torch.tensor(
+        [[getattr(board, "komi", 0.0) / (go_env.NUM_POINTS + go_env.KOMI),
+          getattr(board, "capture_difference", 0) / go_env.NUM_POINTS]
+         for board in boards],
+        dtype=torch.float32,
+    )
+    planes = features[:, :, None, None].expand(-1, -1, go_env.BOARD_SIZE, go_env.BOARD_SIZE)
+    return torch.cat([board_values[:, None], planes], dim=1)
+
 def choose_action(policy, board, T=0):
     """Choose a legal action of ``policy`` for one ``(9, 9)`` board.
 
@@ -34,7 +51,7 @@ def choose_action(policy, board, T=0):
     device = parameter.device if parameter is not None else torch.device("cpu")
     policy.eval()
     with torch.no_grad():
-        inputs = torch.as_tensor(board, dtype=torch.long, device=device).unsqueeze(0)
+        inputs = encode_observations([board]).to(device)
         logits = policy(inputs)[0]
         legal = torch.as_tensor(go_env.legal_mask(board), dtype=torch.bool,
                                 device=logits.device)

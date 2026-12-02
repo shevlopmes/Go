@@ -1,0 +1,5 @@
+﻿/.idea/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+/Previous v2 results/

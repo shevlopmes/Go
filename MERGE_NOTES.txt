@@ -1,8 +1,16 @@
-Version 2 merged with saved work from the original Reinforcement Learning course.
-Original folder is untouched. The IDE configuration references the original registered .venv interpreter.
-Your two saved Go notebook outputs and generated rollout_data.npz are preserved. The notebook code had no edits relative to version 1.
-The new Crafter exercise and author changes are included. The empty Go test was restored from the supplied version 2 archive.
-Old task statuses are preserved exactly. They were Unchecked; no completion marks have been invented.
-Notebooks and training were not executed. Open this folder through PyCharm File > Open.
-Backup: C:\Users\Maxim\PycharmProjects\Reinforcement Learning backups\20261116-225140
-Detailed report: C:\Users\Maxim\PycharmProjects\rl_merge_work\merge-report.json
+Merged course version 3 with your saved version 2 work.
+The original v2 folder is untouched, and a verified backup includes all course files and Git history.
+Your v2 notebooks, including all saved outputs, are copied exactly into Previous v2 results.
+The active notebooks use v3 lessons and controls; your existing full-run settings were migrated to FULL_RUN.
+Go: WIDTH=256, NUM_BLOCKS=10, EPOCHS=10, DEMONSTRATION_GAMES=1000.
+Crafter: WIDTH=32, NUM_BLOCKS=4, EPOCHS=5, DEMONSTRATION_GAMES=16, EVALUATION_GAMES=100.
+V3 changes the Crafter features (47 to 86 channels), reward and episode length. Old results remain historical.
+Existing network and training implementations are retained; the Go policy now accepts the additional v3 feature planes with a zero-initialized projection.
+Old task statuses are preserved exactly, including existing Failed statuses. New tasks are Unchecked.
+The empty local test harnesses were restored from v3; old copies remain in the backup.
+The IDE configuration still references the existing original .venv interpreter.
+No full training, game generation, game evaluation or UI automation was run during the merge.
+10 small preservation and compatibility tests passed, including a one-step synthetic training test.
+Added the v3-required tqdm 4.66.6 package to the shared existing interpreter using an offline copy; v2 course files are unchanged.
+Backup: C:\Users\Maxim\PycharmProjects\Reinforcement Learning backups\v2-before-v3-20261121-164711
+Detailed report: C:\Users\Maxim\PycharmProjects\rl_merge_work\v3\merge-report.json
